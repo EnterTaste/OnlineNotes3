@@ -40,5 +40,5 @@ Wenn Docker installiert und funktionsfähig ist: <br />
 Im Terminal: <br /><br />
 "docker pull cbachmannn/onlinenotes:v1.1" <br /><br />
 ..dann <br /><br />
-"docker run --rm -p 3000:3000 cbachmannn/onlinenotes:v1.0" <br /><br />
+"docker run --rm -p 3000:3000 cbachmannn/onlinenotes:v1.1" <br /><br />
 Dann im Browser: http://localhost:3000
