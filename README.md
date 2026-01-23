@@ -2,6 +2,10 @@
 
 OnlineNotes ist eine WebApp, die das Erstellen und Verwalten von Notizen auf Notizenboards ermöglicht. Dem Nutzer wird es ermöglicht, andere Nutzer auf seine Boards einzuladen und gemeinsam Notizen zu teilen.
 
+## Mitglieder
+    Christian Bachmann "EnterTaste"
+    Emre Ramadan "EMRE"
+
 ## Funktionen: 
     -Login/Logout, Signin
     -Boards Erstellen/Benennen/Löschen
