@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "OnlineNotes",
-  description: "Share your thoughts",
+  description: "Share your thoughts!",
 };
 
 export default function RootLayout({
