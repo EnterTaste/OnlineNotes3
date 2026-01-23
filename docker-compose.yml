@@ -1,0 +1,16 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_AWS_REGION: "eu-central-1"
+        NEXT_PUBLIC_USER_POOL_ID: "eu-central-1_L59VhHFz3"
+        NEXT_PUBLIC_USER_POOL_CLIENT_ID: "ek8s8mp7uv9jrvgul9rarguve"
+        NEXT_PUBLIC_COGNITO_DOMAIN: "notes-349476473341-dev.auth.eu-central-1.amazoncognito.com"
+        NEXT_PUBLIC_API_URL: "https://78xclulbk0.execute-api.eu-central-1.amazonaws.com/prod/"
+        NEXT_PUBLIC_REDIRECT_SIGNIN: "http://localhost:3000/"
+        NEXT_PUBLIC_REDIRECT_SIGNOUT: "http://localhost:3000/"
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
