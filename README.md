@@ -50,4 +50,5 @@ Im Terminal: <br /><br />
 "docker pull cbachmannn/onlinenotes:v1.1" <br /><br />
 ..dann <br /><br />
 "docker run --rm -p 3000:3000 cbachmannn/onlinenotes:v1.1" <br /><br />
-Dann im Browser: http://localhost:3000
+Dann im Browser: http://localhost:3000 <br /><br />
+Zum Beenden im Terminal "STRG + C"
