@@ -1,0 +1,229 @@
+{
+ "Resources": {
+  "BoardsTable93303BC0": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "boardId",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "ownerUserId",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "createdAt",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "GlobalSecondaryIndexes": [
+     {
+      "IndexName": "byOwner",
+      "KeySchema": [
+       {
+        "AttributeName": "ownerUserId",
+        "KeyType": "HASH"
+       },
+       {
+        "AttributeName": "createdAt",
+        "KeyType": "RANGE"
+       }
+      ],
+      "Projection": {
+       "ProjectionType": "ALL"
+      }
+     }
+    ],
+    "KeySchema": [
+     {
+      "AttributeName": "boardId",
+      "KeyType": "HASH"
+     }
+    ],
+    "TableName": "Boards"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "DataStack/BoardsTable/Resource"
+   }
+  },
+  "BoardMembersTable176DE30E": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "boardId",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "userId",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "GlobalSecondaryIndexes": [
+     {
+      "IndexName": "byUser",
+      "KeySchema": [
+       {
+        "AttributeName": "userId",
+        "KeyType": "HASH"
+       },
+       {
+        "AttributeName": "boardId",
+        "KeyType": "RANGE"
+       }
+      ],
+      "Projection": {
+       "ProjectionType": "ALL"
+      }
+     }
+    ],
+    "KeySchema": [
+     {
+      "AttributeName": "boardId",
+      "KeyType": "HASH"
+     },
+     {
+      "AttributeName": "userId",
+      "KeyType": "RANGE"
+     }
+    ],
+    "TableName": "BoardMembers"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "DataStack/BoardMembersTable/Resource"
+   }
+  },
+  "NotesTableD0D0D2F1": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "boardId",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "noteId",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "KeySchema": [
+     {
+      "AttributeName": "boardId",
+      "KeyType": "HASH"
+     },
+     {
+      "AttributeName": "noteId",
+      "KeyType": "RANGE"
+     }
+    ],
+    "TableName": "Notes"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "DataStack/NotesTable/Resource"
+   }
+  },
+  "InvitesTableE9630325": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "inviteId",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "KeySchema": [
+     {
+      "AttributeName": "inviteId",
+      "KeyType": "HASH"
+     }
+    ],
+    "TableName": "Invites",
+    "TimeToLiveSpecification": {
+     "AttributeName": "expiresAt",
+     "Enabled": true
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "DataStack/InvitesTable/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/yXISw5AMBRA0bWYtw/FCixAgrm8fiT1acVriYi9SxjdkytAFBXkCZ7ElZ75YiXcXUA1Mzxp0JfD1WsJd49yMawe3YeHtYZ83NW3mhi2GB7mvDYwUXqIEvICsmQia/keXbCrgfbvCxbQolVyAAAA"
+   },
+   "Metadata": {
+    "aws:cdk:path": "DataStack/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "BoardsTableName": {
+   "Value": {
+    "Ref": "BoardsTable93303BC0"
+   }
+  },
+  "BoardMembersTableName": {
+   "Value": {
+    "Ref": "BoardMembersTable176DE30E"
+   }
+  },
+  "NotesTableName": {
+   "Value": {
+    "Ref": "NotesTableD0D0D2F1"
+   }
+  },
+  "InvitesTableName": {
+   "Value": {
+    "Ref": "InvitesTableE9630325"
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "onlinenotes3",
+  "version": "1.0.0",
+  "workspaces": ["infra", "backend", "frontend"],
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "npm -w infra run build && npm -w backend run build && npm -w frontend run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/EnterTaste/OnlineNotes3"
+  },
+  "private": true
+}

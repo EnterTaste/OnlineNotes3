@@ -1,0 +1,21 @@
+{
+  "version": "48.0.0",
+  "files": {
+    "862afd9094bbbae6189e3479551216bc3a77ec30c8b118069cee4fb518fc271d": {
+      "displayName": "DataStack Template",
+      "source": {
+        "path": "DataStack.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "349476473341-eu-central-1-97d1b66b": {
+          "bucketName": "cdk-hnb659fds-assets-349476473341-eu-central-1",
+          "objectKey": "862afd9094bbbae6189e3479551216bc3a77ec30c8b118069cee4fb518fc271d.json",
+          "region": "eu-central-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::349476473341:role/cdk-hnb659fds-file-publishing-role-349476473341-eu-central-1"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}
