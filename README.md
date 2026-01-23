@@ -34,3 +34,11 @@ Nach klicken auf Board:  <br />
 
 Nach klicken auf "Invite-Link": <br />
     <img width="1106" height="323" alt="image" src="https://github.com/user-attachments/assets/359a3a69-f7aa-4eb6-aa7e-16556f4ef32b" />
+
+# Deployment
+Wenn Docker installiert und funktionsfähig ist: <br />
+Im Terminal: <br /><br />
+"docker pull cbachmannn/onlinenotes:v1.1" <br /><br />
+..dann <br /><br />
+"docker run --rm -p 3000:3000 cbachmannn/onlinenotes:v1.0" <br /><br />
+Dann im Browser: http://localhost:3000
